@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.so
+runs/
+logs/
+*.pt
+*.pth
+*.ckpt
+data/CATH4.2/
+data/processed/
+chain_set.jsonl
+.DS_Store

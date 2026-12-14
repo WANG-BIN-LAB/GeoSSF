@@ -1,0 +1,20 @@
+diff --git a/models/utils.py b/models/utils.py
+index 551e71a..143d31d 100644
+--- a/models/utils.py
++++ b/models/utils.py
+@@ -11,0 +12,2 @@ import torch
++import torch.nn.functional as F
++from torch_scatter import scatter_min, scatter_sum
+diff --git a/models/wrappers/classifier.py b/models/wrappers/classifier.py
+index d7c7700..20cb9db 100644
+--- a/models/wrappers/classifier.py
++++ b/models/wrappers/classifier.py
+@@ -11 +10,0 @@ from .predictor import PredictorModel
+-from .predictor_noisy import PredictorNNModel
+diff --git a/models/wrappers/denoise_pretrain.py b/models/wrappers/denoise_pretrain.py
+index b11e102..40c8243 100644
+--- a/models/wrappers/denoise_pretrain.py
++++ b/models/wrappers/denoise_pretrain.py
+@@ -165 +165 @@ class Denoise(nn.Module):
+-            inertia_inv = torch.eye(3).unsqueeze(0).expand(inertia.shape[0], -1, -1).to(relative_position.device)
++            inertia_inv = torch.eye(3).unsqueeze(0).expand(inertia.shape[0], -1, -1).to(relative_position.device).clone()
